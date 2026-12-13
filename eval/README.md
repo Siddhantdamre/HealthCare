@@ -10,5 +10,5 @@ Each case is `(pincode, disease, status)`, status one of `confirmed`, `suspected
 Labelling choices worth knowing: "likely"/"probable"/"possible"/"suspected"/"rule out" -> suspected;
 "known case of", "history of", "resolved", "treatment completed", "diabetic patient" -> historical;
 a report-level pincode applies to every disease in the report unless a sentence names its own.
-Same author wrote the labels and the extractor, and the sets are small (32 reports, 66 cases),
+Same author wrote the labels and the extractor, and the sets are small (32 reports, 60 labelled mentions),
 so treat the numbers as a smoke test, not a benchmark.
