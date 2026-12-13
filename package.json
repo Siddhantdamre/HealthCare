@@ -1,0 +1,13 @@
+{
+  "name": "healthcare-surveil",
+  "private": true,
+  "type": "module",
+  "description": "Disease-by-pincode extraction from free-text reports, with negation/history handling",
+  "scripts": {
+    "test": "node --test",
+    "score": "node surveil/score.mjs",
+    "bench": "node surveil/score.mjs --json",
+    "demo": "npx --yes http-server@14 -p 8080 ."
+  },
+  "engines": { "node": ">=20" }
+}

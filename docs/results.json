@@ -1,0 +1,207 @@
+{
+ "dev": {
+  "dictionary_only": {
+   "reports": 16,
+   "tp": 21,
+   "fp": 8,
+   "fn": 0,
+   "precision": 0.7241379310344828,
+   "recall": 1,
+   "f1": 0.8400000000000001,
+   "status_accuracy": 0.5517241379310345,
+   "errors": [
+    {
+     "id": "d03",
+     "kind": "false case",
+     "case": "600003|Asthma",
+     "as": "confirmed",
+     "gold": "historical"
+    },
+    {
+     "id": "d08",
+     "kind": "false case",
+     "case": "560034|Dengue Fever",
+     "as": "confirmed",
+     "gold": "negated"
+    },
+    {
+     "id": "d09",
+     "kind": "false case",
+     "case": "411038|Fever",
+     "as": "confirmed",
+     "gold": "negated"
+    },
+    {
+     "id": "d09",
+     "kind": "false case",
+     "case": "411038|Cough",
+     "as": "confirmed",
+     "gold": "negated"
+    },
+    {
+     "id": "d10",
+     "kind": "false case",
+     "case": "110092|Diabetes",
+     "as": "confirmed",
+     "gold": "historical"
+    },
+    {
+     "id": "d11",
+     "kind": "false case",
+     "case": "700019|Malaria",
+     "as": "confirmed",
+     "gold": "negated"
+    },
+    {
+     "id": "d13",
+     "kind": "false case",
+     "case": "380015|Hypertension",
+     "as": "confirmed",
+     "gold": "historical"
+    },
+    {
+     "id": "d16",
+     "kind": "false case",
+     "case": "600041|Tuberculosis",
+     "as": "confirmed",
+     "gold": "historical"
+    }
+   ]
+  },
+  "with_context": {
+   "reports": 16,
+   "tp": 21,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1,
+   "recall": 1,
+   "f1": 1,
+   "status_accuracy": 1,
+   "errors": []
+  }
+ },
+ "heldout": {
+  "dictionary_only": {
+   "reports": 16,
+   "tp": 20,
+   "fp": 12,
+   "fn": 0,
+   "precision": 0.625,
+   "recall": 1,
+   "f1": 0.7692307692307693,
+   "status_accuracy": 0.5161290322580645,
+   "errors": [
+    {
+     "id": "h02",
+     "kind": "false case",
+     "case": "682001|Cough",
+     "as": "confirmed",
+     "gold": "negated"
+    },
+    {
+     "id": "h02",
+     "kind": "false case",
+     "case": "682001|Fever",
+     "as": "confirmed",
+     "gold": "negated"
+    },
+    {
+     "id": "h03",
+     "kind": "false case",
+     "case": "226010|Pneumonia",
+     "as": "confirmed",
+     "gold": "negated"
+    },
+    {
+     "id": "h04",
+     "kind": "false case",
+     "case": "302017|Asthma",
+     "as": "confirmed",
+     "gold": "historical"
+    },
+    {
+     "id": "h07",
+     "kind": "false case",
+     "case": "400070|Flu",
+     "as": "confirmed",
+     "gold": "not mentioned"
+    },
+    {
+     "id": "h07",
+     "kind": "false case",
+     "case": "400070|Fever",
+     "as": "confirmed",
+     "gold": "negated"
+    },
+    {
+     "id": "h08",
+     "kind": "false case",
+     "case": "560001|Flu",
+     "as": "confirmed",
+     "gold": "negated"
+    },
+    {
+     "id": "h09",
+     "kind": "false case",
+     "case": "641004|Diabetes",
+     "as": "confirmed",
+     "gold": "historical"
+    },
+    {
+     "id": "h10",
+     "kind": "false case",
+     "case": "110017|Measles",
+     "as": "confirmed",
+     "gold": "historical"
+    },
+    {
+     "id": "h12",
+     "kind": "false case",
+     "case": "600040|Pneumonia",
+     "as": "confirmed",
+     "gold": "historical"
+    },
+    {
+     "id": "h14",
+     "kind": "false case",
+     "case": "395003|Dengue Fever",
+     "as": "confirmed",
+     "gold": "negated"
+    },
+    {
+     "id": "h15",
+     "kind": "false case",
+     "case": "600017|Heart Attack",
+     "as": "confirmed",
+     "gold": "historical"
+    }
+   ]
+  },
+  "with_context": {
+   "reports": 16,
+   "tp": 19,
+   "fp": 1,
+   "fn": 1,
+   "precision": 0.95,
+   "recall": 0.95,
+   "f1": 0.9500000000000001,
+   "status_accuracy": 0.9354838709677419,
+   "errors": [
+    {
+     "id": "h07",
+     "kind": "false case",
+     "case": "400070|Flu",
+     "as": "confirmed",
+     "gold": "not mentioned"
+    },
+    {
+     "id": "h09",
+     "kind": "missed case",
+     "case": "641004|Tuberculosis",
+     "as": "historical",
+     "gold": "confirmed"
+    }
+   ]
+  }
+ }
+}
