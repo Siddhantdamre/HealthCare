@@ -13,4 +13,4 @@ Each row gives the pathogens from the fixed vocabulary below that the narrative 
   - "Tested for X" with no result stated is labelled as neither.
   - Organisms outside the vocabulary (e.g. Klebsiella) are not labelled.
 - **Vocabulary:** dengue, chikungunya, malaria, measles, rubella, varicella, mumps, hepatitis a, hepatitis e, typhoid, cholera, shigella, salmonella, leptospirosis, scrub typhus, japanese encephalitis, influenza, covid-19, diphtheria, pertussis, rotavirus, norovirus, zika, nipah, rabies, anthrax, kyasanur forest disease, brucellosis, e. coli (stool), plague.
-- **Limitation:** one labeller, who also writes the extractor. The set is small (40 narratives; 25 positive and 10 negative pathogen mentions), so read the scores as a smoke test, not a benchmark.
+- **Limitation:** one labeller, who also writes the extractor. The set is small (40 narratives; 20 positive and 11 negative pathogen mentions), so read the scores as a smoke test, not a benchmark.

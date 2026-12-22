@@ -1,0 +1,814 @@
+{
+ "totals": {
+  "weeks": 80,
+  "rows": 3397,
+  "outbreaks": 3397,
+  "ids_in_text": 3338,
+  "missing": 1,
+  "core_complete": 3387
+ },
+ "weeks": [
+  {
+   "file": "2025-w14.pdf",
+   "rows": 36,
+   "expected": 36,
+   "missing": [],
+   "complete": 36,
+   "week_end": "2025-04-06",
+   "published": "2025-06-02",
+   "publication_lag_days": 57
+  },
+  {
+   "file": "2025-w15.pdf",
+   "rows": 38,
+   "expected": 38,
+   "missing": [],
+   "complete": 38,
+   "week_end": "2025-04-13",
+   "published": "2025-06-05",
+   "publication_lag_days": 53
+  },
+  {
+   "file": "2025-w16.pdf",
+   "rows": 40,
+   "expected": 40,
+   "missing": [],
+   "complete": 40,
+   "week_end": "2025-04-20",
+   "published": "2025-06-06",
+   "publication_lag_days": 47
+  },
+  {
+   "file": "2025-w17.pdf",
+   "rows": 36,
+   "expected": 36,
+   "missing": [],
+   "complete": 35,
+   "week_end": "2025-04-27",
+   "published": "2025-06-23",
+   "publication_lag_days": 57
+  },
+  {
+   "file": "2025-w18.pdf",
+   "rows": 49,
+   "expected": 48,
+   "missing": [],
+   "complete": 49,
+   "week_end": "2025-05-04",
+   "published": "2025-06-30",
+   "publication_lag_days": 57
+  },
+  {
+   "file": "2025-w19.pdf",
+   "rows": 39,
+   "expected": 39,
+   "missing": [],
+   "complete": 39,
+   "week_end": "2025-05-11",
+   "published": "2025-07-09",
+   "publication_lag_days": 59
+  },
+  {
+   "file": "2025-w20.pdf",
+   "rows": 48,
+   "expected": 48,
+   "missing": [],
+   "complete": 47,
+   "week_end": "2025-05-18",
+   "published": "2025-07-15",
+   "publication_lag_days": 58
+  },
+  {
+   "file": "2025-w21.pdf",
+   "rows": 41,
+   "expected": 41,
+   "missing": [],
+   "complete": 41,
+   "week_end": "2025-05-25",
+   "published": "2025-07-18",
+   "publication_lag_days": 54
+  },
+  {
+   "file": "2025-w22.pdf",
+   "rows": 44,
+   "expected": 44,
+   "missing": [],
+   "complete": 44,
+   "week_end": "2025-06-01",
+   "published": "2025-08-05",
+   "publication_lag_days": 65
+  },
+  {
+   "file": "2025-w23.pdf",
+   "rows": 38,
+   "expected": 35,
+   "missing": [],
+   "complete": 38,
+   "week_end": "2025-06-08",
+   "published": "2025-08-01",
+   "publication_lag_days": 54
+  },
+  {
+   "file": "2025-w24.pdf",
+   "rows": 69,
+   "expected": 56,
+   "missing": [],
+   "complete": 69,
+   "week_end": "2025-06-15",
+   "published": "2025-08-01",
+   "publication_lag_days": 47
+  },
+  {
+   "file": "2025-w25.pdf",
+   "rows": 42,
+   "expected": 42,
+   "missing": [],
+   "complete": 42,
+   "week_end": "2025-06-22",
+   "published": "2025-08-11",
+   "publication_lag_days": 50
+  },
+  {
+   "file": "2025-w26.pdf",
+   "rows": 70,
+   "expected": 49,
+   "missing": [],
+   "complete": 70,
+   "week_end": "2025-06-29",
+   "published": "2025-08-18",
+   "publication_lag_days": 50
+  },
+  {
+   "file": "2025-w27.pdf",
+   "rows": 43,
+   "expected": 43,
+   "missing": [],
+   "complete": 43,
+   "week_end": "2025-07-06",
+   "published": "2025-08-22",
+   "publication_lag_days": 47
+  },
+  {
+   "file": "2025-w28.pdf",
+   "rows": 68,
+   "expected": 67,
+   "missing": [],
+   "complete": 68,
+   "week_end": "2025-07-13",
+   "published": "2025-09-03",
+   "publication_lag_days": 52
+  },
+  {
+   "file": "2025-w29.pdf",
+   "rows": 58,
+   "expected": 58,
+   "missing": [],
+   "complete": 58,
+   "week_end": "2025-07-20",
+   "published": "2025-09-09",
+   "publication_lag_days": 51
+  },
+  {
+   "file": "2025-w30.pdf",
+   "rows": 51,
+   "expected": 51,
+   "missing": [],
+   "complete": 49,
+   "week_end": "2025-07-27",
+   "published": "2025-09-15",
+   "publication_lag_days": 50
+  },
+  {
+   "file": "2025-w31.pdf",
+   "rows": 49,
+   "expected": 49,
+   "missing": [],
+   "complete": 49,
+   "week_end": "2025-08-03",
+   "published": "2025-09-16",
+   "publication_lag_days": 44
+  },
+  {
+   "file": "2025-w32.pdf",
+   "rows": 48,
+   "expected": 47,
+   "missing": [],
+   "complete": 48,
+   "week_end": "2025-08-10",
+   "published": "2025-09-23",
+   "publication_lag_days": 44
+  },
+  {
+   "file": "2025-w33.pdf",
+   "rows": 43,
+   "expected": 41,
+   "missing": [],
+   "complete": 43,
+   "week_end": "2025-08-17",
+   "published": "2025-09-29",
+   "publication_lag_days": 43
+  },
+  {
+   "file": "2025-w34.pdf",
+   "rows": 55,
+   "expected": 56,
+   "missing": [
+    "AS/DIB/2025/34/1539"
+   ],
+   "complete": 54,
+   "week_end": "2025-08-24",
+   "published": "2025-10-06",
+   "publication_lag_days": 43
+  },
+  {
+   "file": "2025-w35.pdf",
+   "rows": 45,
+   "expected": 45,
+   "missing": [],
+   "complete": 44,
+   "week_end": "2025-08-31",
+   "published": "2025-10-13",
+   "publication_lag_days": 43
+  },
+  {
+   "file": "2025-w36.pdf",
+   "rows": 41,
+   "expected": 41,
+   "missing": [],
+   "complete": 41,
+   "week_end": "2025-09-07",
+   "published": "2025-10-29",
+   "publication_lag_days": 52
+  },
+  {
+   "file": "2025-w37.pdf",
+   "rows": 53,
+   "expected": 53,
+   "missing": [],
+   "complete": 53,
+   "week_end": "2025-09-14",
+   "published": "2025-10-31",
+   "publication_lag_days": 47
+  },
+  {
+   "file": "2025-w38.pdf",
+   "rows": 51,
+   "expected": 51,
+   "missing": [],
+   "complete": 51,
+   "week_end": "2025-09-21",
+   "published": "2025-11-15",
+   "publication_lag_days": 55
+  },
+  {
+   "file": "2025-w39.pdf",
+   "rows": 39,
+   "expected": 36,
+   "missing": [],
+   "complete": 39,
+   "week_end": "2025-09-28",
+   "published": "2025-11-15",
+   "publication_lag_days": 48
+  },
+  {
+   "file": "2025-w40.pdf",
+   "rows": 25,
+   "expected": 23,
+   "missing": [],
+   "complete": 25,
+   "week_end": "2025-10-05",
+   "published": "2025-12-02",
+   "publication_lag_days": 58
+  },
+  {
+   "file": "2025-w41.pdf",
+   "rows": 27,
+   "expected": 27,
+   "missing": [],
+   "complete": 27,
+   "week_end": "2025-10-12",
+   "published": "2025-12-02",
+   "publication_lag_days": 51
+  },
+  {
+   "file": "2025-w42.pdf",
+   "rows": 49,
+   "expected": 46,
+   "missing": [],
+   "complete": 49,
+   "week_end": "2025-10-19",
+   "published": "2025-12-05",
+   "publication_lag_days": 47
+  },
+  {
+   "file": "2025-w43.pdf",
+   "rows": 30,
+   "expected": 30,
+   "missing": [],
+   "complete": 30,
+   "week_end": "2025-10-26",
+   "published": "2025-12-17",
+   "publication_lag_days": 52
+  },
+  {
+   "file": "2025-w44.pdf",
+   "rows": 41,
+   "expected": 41,
+   "missing": [],
+   "complete": 41,
+   "week_end": "2025-11-02",
+   "published": "2025-12-18",
+   "publication_lag_days": 46
+  },
+  {
+   "file": "2025-w45.pdf",
+   "rows": 44,
+   "expected": 44,
+   "missing": [],
+   "complete": 44,
+   "week_end": "2025-11-09",
+   "published": "2025-12-29",
+   "publication_lag_days": 50
+  },
+  {
+   "file": "2025-w46.pdf",
+   "rows": 41,
+   "expected": 41,
+   "missing": [],
+   "complete": 41,
+   "week_end": "2025-11-16",
+   "published": "2026-01-05",
+   "publication_lag_days": 50
+  },
+  {
+   "file": "2025-w47.pdf",
+   "rows": 39,
+   "expected": 39,
+   "missing": [],
+   "complete": 39,
+   "week_end": "2025-11-23",
+   "published": "2026-01-13",
+   "publication_lag_days": 51
+  },
+  {
+   "file": "2025-w48.pdf",
+   "rows": 40,
+   "expected": 40,
+   "missing": [],
+   "complete": 40,
+   "week_end": "2025-11-30",
+   "published": "2026-01-21",
+   "publication_lag_days": 52
+  },
+  {
+   "file": "2025-w49.pdf",
+   "rows": 41,
+   "expected": 41,
+   "missing": [],
+   "complete": 41,
+   "week_end": "2025-12-07",
+   "published": "2026-01-21",
+   "publication_lag_days": 45
+  },
+  {
+   "file": "2025-w50.pdf",
+   "rows": 37,
+   "expected": 37,
+   "missing": [],
+   "complete": 37,
+   "week_end": "2025-12-14",
+   "published": "2026-01-21",
+   "publication_lag_days": 38
+  },
+  {
+   "file": "2025-w51.pdf",
+   "rows": 26,
+   "expected": 26,
+   "missing": [],
+   "complete": 26,
+   "week_end": "2025-12-21",
+   "published": "2026-02-10",
+   "publication_lag_days": 51
+  },
+  {
+   "file": "2025-w52.pdf",
+   "rows": 21,
+   "expected": 21,
+   "missing": [],
+   "complete": 21,
+   "week_end": "2025-12-28",
+   "published": "2026-02-12",
+   "publication_lag_days": 46
+  },
+  {
+   "file": "2026-w01.pdf",
+   "rows": 29,
+   "expected": 29,
+   "missing": [],
+   "complete": 29,
+   "week_end": "2026-01-04",
+   "published": "2026-02-18",
+   "publication_lag_days": 45
+  },
+  {
+   "file": "2026-w02.pdf",
+   "rows": 26,
+   "expected": 26,
+   "missing": [],
+   "complete": 26,
+   "week_end": "2026-01-11",
+   "published": "2026-02-20",
+   "publication_lag_days": 40
+  },
+  {
+   "file": "2026-w03.pdf",
+   "rows": 27,
+   "expected": 21,
+   "missing": [],
+   "complete": 26,
+   "week_end": "2026-01-18",
+   "published": "2026-03-05",
+   "publication_lag_days": 46
+  },
+  {
+   "file": "2026-w04.pdf",
+   "rows": 40,
+   "expected": 40,
+   "missing": [],
+   "complete": 40,
+   "week_end": "2026-01-25",
+   "published": "2026-03-10",
+   "publication_lag_days": 44
+  },
+  {
+   "file": "2026-w05.pdf",
+   "rows": 40,
+   "expected": 40,
+   "missing": [],
+   "complete": 40,
+   "week_end": "2026-02-01",
+   "published": "2026-03-10",
+   "publication_lag_days": 37
+  },
+  {
+   "file": "2026-w06.pdf",
+   "rows": 40,
+   "expected": 40,
+   "missing": [],
+   "complete": 40,
+   "week_end": "2026-02-08",
+   "published": "2026-03-16",
+   "publication_lag_days": 36
+  },
+  {
+   "file": "2026-w07.pdf",
+   "rows": 42,
+   "expected": 42,
+   "missing": [],
+   "complete": 42,
+   "week_end": "2026-02-15",
+   "published": "2026-03-24",
+   "publication_lag_days": 37
+  },
+  {
+   "file": "2026-w08.pdf",
+   "rows": 57,
+   "expected": 57,
+   "missing": [],
+   "complete": 56,
+   "week_end": "2026-02-22",
+   "published": "2026-03-24",
+   "publication_lag_days": 30
+  },
+  {
+   "file": "2026-w09.pdf",
+   "rows": 68,
+   "expected": 68,
+   "missing": [],
+   "complete": 68,
+   "week_end": "2026-03-01",
+   "published": "2026-04-16",
+   "publication_lag_days": 46
+  },
+  {
+   "file": "2026-w10.pdf",
+   "rows": 41,
+   "expected": 41,
+   "missing": [],
+   "complete": 41,
+   "week_end": "2026-03-08",
+   "published": "2026-04-20",
+   "publication_lag_days": 43
+  },
+  {
+   "file": "2026-w11.pdf",
+   "rows": 41,
+   "expected": 41,
+   "missing": [],
+   "complete": 41,
+   "week_end": "2026-03-15",
+   "published": "2026-04-27",
+   "publication_lag_days": 43
+  },
+  {
+   "file": "2026-w12.pdf",
+   "rows": 34,
+   "expected": 34,
+   "missing": [],
+   "complete": 34,
+   "week_end": "2026-03-22",
+   "published": "2026-04-29",
+   "publication_lag_days": 38
+  },
+  {
+   "file": "2026-w13.pdf",
+   "rows": 43,
+   "expected": 43,
+   "missing": [],
+   "complete": 43,
+   "week_end": "2026-03-29",
+   "published": "2026-05-11",
+   "publication_lag_days": 43
+  },
+  {
+   "file": "2026-w14.pdf",
+   "rows": 39,
+   "expected": 39,
+   "missing": [],
+   "complete": 39,
+   "week_end": "2026-04-05",
+   "published": "2026-05-19",
+   "publication_lag_days": 44
+  },
+  {
+   "file": "2026-w15.pdf",
+   "rows": 54,
+   "expected": 54,
+   "missing": [],
+   "complete": 54,
+   "week_end": "2026-04-12",
+   "published": "2026-05-19",
+   "publication_lag_days": 37
+  },
+  {
+   "file": "2026-w16.pdf",
+   "rows": 34,
+   "expected": 34,
+   "missing": [],
+   "complete": 34,
+   "week_end": "2026-04-19",
+   "published": "2026-12-07",
+   "publication_lag_days": 232
+  },
+  {
+   "file": "2026-w17.pdf",
+   "rows": 34,
+   "expected": 34,
+   "missing": [],
+   "complete": 34,
+   "week_end": "2026-04-26",
+   "published": "2026-12-07",
+   "publication_lag_days": 225
+  },
+  {
+   "file": "2026-w18.pdf",
+   "rows": 32,
+   "expected": 32,
+   "missing": [],
+   "complete": 31,
+   "week_end": "2026-05-03",
+   "published": "2026-12-07",
+   "publication_lag_days": 218
+  },
+  {
+   "file": "2026-w19.pdf",
+   "rows": 39,
+   "expected": 39,
+   "missing": [],
+   "complete": 39,
+   "week_end": "2026-05-10",
+   "published": "2026-12-07",
+   "publication_lag_days": 211
+  },
+  {
+   "file": "2026-w20.pdf",
+   "rows": 58,
+   "expected": 58,
+   "missing": [],
+   "complete": 58,
+   "week_end": "2026-05-17",
+   "published": "2026-12-07",
+   "publication_lag_days": 204
+  },
+  {
+   "file": "2026-w21.pdf",
+   "rows": 45,
+   "expected": 45,
+   "missing": [],
+   "complete": 45,
+   "week_end": "2026-05-24",
+   "published": "2026-12-07",
+   "publication_lag_days": 197
+  },
+  {
+   "file": "2026-w22.pdf",
+   "rows": 33,
+   "expected": 33,
+   "missing": [],
+   "complete": 32,
+   "week_end": "2026-05-31",
+   "published": "2026-12-07",
+   "publication_lag_days": 190
+  },
+  {
+   "file": "2026-w23.pdf",
+   "rows": 33,
+   "expected": 33,
+   "missing": [],
+   "complete": 33,
+   "week_end": "2026-06-07",
+   "published": "2026-12-07",
+   "publication_lag_days": 183
+  },
+  {
+   "file": "2026-w24.pdf",
+   "rows": 43,
+   "expected": 43,
+   "missing": [],
+   "complete": 43,
+   "week_end": "2026-06-14",
+   "published": "2026-12-07",
+   "publication_lag_days": 176
+  },
+  {
+   "file": "2026-w25.pdf",
+   "rows": 40,
+   "expected": 40,
+   "missing": [],
+   "complete": 40,
+   "week_end": "2026-06-21",
+   "published": "2026-12-07",
+   "publication_lag_days": 169
+  },
+  {
+   "file": "2026-w26.pdf",
+   "rows": 43,
+   "expected": 42,
+   "missing": [],
+   "complete": 43,
+   "week_end": "2026-06-28",
+   "published": "2026-12-07",
+   "publication_lag_days": 162
+  },
+  {
+   "file": "2026-w27.pdf",
+   "rows": 45,
+   "expected": 45,
+   "missing": [],
+   "complete": 45,
+   "week_end": "2026-07-05",
+   "published": "2026-12-07",
+   "publication_lag_days": 155
+  },
+  {
+   "file": "2026-w28.pdf",
+   "rows": 40,
+   "expected": 40,
+   "missing": [],
+   "complete": 40,
+   "week_end": "2026-07-12",
+   "published": "2026-12-07",
+   "publication_lag_days": 148
+  },
+  {
+   "file": "2026-w29.pdf",
+   "rows": 49,
+   "expected": 49,
+   "missing": [],
+   "complete": 49,
+   "week_end": "2026-07-19",
+   "published": "2026-12-07",
+   "publication_lag_days": 141
+  },
+  {
+   "file": "2026-w30.pdf",
+   "rows": 51,
+   "expected": 51,
+   "missing": [],
+   "complete": 51,
+   "week_end": "2026-07-26",
+   "published": "2026-12-07",
+   "publication_lag_days": 134
+  },
+  {
+   "file": "2026-w31.pdf",
+   "rows": 46,
+   "expected": 46,
+   "missing": [],
+   "complete": 46,
+   "week_end": "2026-08-02",
+   "published": "2026-12-07",
+   "publication_lag_days": 127
+  },
+  {
+   "file": "2026-w32.pdf",
+   "rows": 51,
+   "expected": 51,
+   "missing": [],
+   "complete": 51,
+   "week_end": "2026-08-09",
+   "published": "2026-12-07",
+   "publication_lag_days": 120
+  },
+  {
+   "file": "2026-w33.pdf",
+   "rows": 28,
+   "expected": 28,
+   "missing": [],
+   "complete": 28,
+   "week_end": "2026-08-16",
+   "published": "2026-12-07",
+   "publication_lag_days": 113
+  },
+  {
+   "file": "2026-w34.pdf",
+   "rows": 48,
+   "expected": 45,
+   "missing": [],
+   "complete": 48,
+   "week_end": "2026-08-23",
+   "published": "2026-12-07",
+   "publication_lag_days": 106
+  },
+  {
+   "file": "2026-w35.pdf",
+   "rows": 31,
+   "expected": 31,
+   "missing": [],
+   "complete": 31,
+   "week_end": "2026-08-30",
+   "published": "2026-12-07",
+   "publication_lag_days": 99
+  },
+  {
+   "file": "2026-w36.pdf",
+   "rows": 44,
+   "expected": 44,
+   "missing": [],
+   "complete": 44,
+   "week_end": "2026-09-06",
+   "published": "2026-12-07",
+   "publication_lag_days": 92
+  },
+  {
+   "file": "2026-w37.pdf",
+   "rows": 46,
+   "expected": 46,
+   "missing": [],
+   "complete": 46,
+   "week_end": "2026-09-13",
+   "published": "2026-12-07",
+   "publication_lag_days": 85
+  },
+  {
+   "file": "2026-w38.pdf",
+   "rows": 43,
+   "expected": 43,
+   "missing": [],
+   "complete": 43,
+   "week_end": "2026-09-20",
+   "published": "2026-12-07",
+   "publication_lag_days": 78
+  },
+  {
+   "file": "2026-w39.pdf",
+   "rows": 44,
+   "expected": 44,
+   "missing": [],
+   "complete": 44,
+   "week_end": "2026-09-27",
+   "published": "2026-12-07",
+   "publication_lag_days": 71
+  },
+  {
+   "file": "2026-w40.pdf",
+   "rows": 40,
+   "expected": 40,
+   "missing": [],
+   "complete": 40,
+   "week_end": "2026-10-04",
+   "published": "2026-12-07",
+   "publication_lag_days": 64
+  },
+  {
+   "file": "2026-w41.pdf",
+   "rows": 41,
+   "expected": 41,
+   "missing": [],
+   "complete": 41,
+   "week_end": "2026-10-11",
+   "published": "2026-12-15",
+   "publication_lag_days": 65
+  }
+ ]
+}

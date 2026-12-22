@@ -1,0 +1,611 @@
+{
+ "outbreaks": 3397,
+ "weeks": 80,
+ "span": [
+  "2025-01-03",
+  "2026-10-10"
+ ],
+ "cases": 109914,
+ "deaths": 375,
+ "publication": {
+  "weeks": 80,
+  "median_lag_days": 52,
+  "min": 30,
+  "max": 232,
+  "start_to_public_median_days": 59,
+  "start_to_public_p90_days": 183,
+  "batches": [
+   {
+    "date": "2026-01-21",
+    "weeks": 3,
+    "first": "2025-w48",
+    "last": "2025-w50"
+   },
+   {
+    "date": "2026-12-07",
+    "weeks": 25,
+    "first": "2026-w16",
+    "last": "2026-w40"
+   }
+  ],
+  "longest_silence": {
+   "days": 202,
+   "from": "2026-05-19",
+   "to": "2026-12-07"
+  }
+ },
+ "delay": {
+  "n": 2999,
+  "median": 1,
+  "p75": 2,
+  "p90": 3,
+  "over7_pct": 2
+ },
+ "reported_late": {
+  "n": 360,
+  "pct": 10.6
+ },
+ "lab": {
+  "tested negative only": 366,
+  "confirmed": 1582,
+  "no lab result stated": 1449
+ },
+ "syndromic": {
+  "n": 1662,
+  "resolved_by_lab": 124,
+  "pct": 7.5,
+  "examples": [
+   {
+    "id": "OR/ANG/2025/14/602",
+    "disease": "Acute Diarrheal Disease",
+    "confirmed": [
+     "salmonella"
+    ]
+   },
+   {
+    "id": "WB/PBD/2025/14/617",
+    "disease": "Acute Diarrheal Disease",
+    "confirmed": [
+     "e. coli (stool)"
+    ]
+   },
+   {
+    "id": "AR/PAK/2025/18/738",
+    "disease": "Acute Diarrheal Disease",
+    "confirmed": [
+     "e. coli (stool)"
+    ]
+   },
+   {
+    "id": "KT/CHI/2025/19/801",
+    "disease": "Acute Diarrheal Disease",
+    "confirmed": [
+     "cholera"
+    ]
+   },
+   {
+    "id": "MP/IND/2025/19/807",
+    "disease": "Fever ofunknownorigin",
+    "confirmed": [
+     "malaria"
+    ]
+   },
+   {
+    "id": "JH/KHU/2025/20/836",
+    "disease": "Paratyphoid",
+    "confirmed": [
+     "typhoid"
+    ]
+   },
+   {
+    "id": "CT/BIL/2025/22/920",
+    "disease": "Acute Diarrheal Disease",
+    "confirmed": [
+     "e. coli (stool)"
+    ]
+   },
+   {
+    "id": "MG/RIB/2025/22/944",
+    "disease": "Hepatitis",
+    "confirmed": [
+     "hepatitis a"
+    ]
+   }
+  ]
+ },
+ "label_conflicts": {
+  "n": 28,
+  "items": [
+   {
+    "id": "KL/PLK/2025/16/680",
+    "district": "Palakkad",
+    "state": "Kerala",
+    "disease": "Hepatitis A",
+    "negative": [
+     "hepatitis a"
+    ],
+    "positive": []
+   },
+   {
+    "id": "MP/JAB/2025/26/1151",
+    "district": "Jabalpur",
+    "state": "Madhya Pradesh",
+    "disease": "Chickenpox",
+    "negative": [
+     "varicella"
+    ],
+    "positive": []
+   },
+   {
+    "id": "TN/COI/2025/29/1333",
+    "district": "Coimbatore",
+    "state": "Tamil Nadu",
+    "disease": "Chikungunya",
+    "negative": [
+     "chikungunya"
+    ],
+    "positive": []
+   },
+   {
+    "id": "RJ/KOT/2025/36/1669",
+    "district": "Kota",
+    "state": "Rajasthan",
+    "disease": "Suspected Scrub Typhus",
+    "negative": [
+     "scrub typhus"
+    ],
+    "positive": []
+   },
+   {
+    "id": "UP/FAT/2025/41/1869",
+    "district": "Fatehpur",
+    "state": "Uttar Pradesh",
+    "disease": "Dengue",
+    "negative": [
+     "dengue",
+     "malaria"
+    ],
+    "positive": []
+   },
+   {
+    "id": "KL/THR/2025/49/2175",
+    "district": "Thrissur",
+    "state": "Kerala",
+    "disease": "Mumps",
+    "negative": [
+     "mumps"
+    ],
+    "positive": []
+   },
+   {
+    "id": "JH/WES/2026/4/90",
+    "district": "West Singhbhum",
+    "state": "Jharkhand",
+    "disease": "Chickenpox",
+    "negative": [
+     "varicella"
+    ],
+    "positive": []
+   },
+   {
+    "id": "JH/WES/2026/4/91",
+    "district": "West Singhbhum",
+    "state": "Jharkhand",
+    "disease": "Chickenpox",
+    "negative": [
+     "varicella"
+    ],
+    "positive": []
+   },
+   {
+    "id": "JH/WES/2026/4/92",
+    "district": "West Singhbhum",
+    "state": "Jharkhand",
+    "disease": "Chickenpox",
+    "negative": [
+     "varicella"
+    ],
+    "positive": []
+   },
+   {
+    "id": "KN/BID/2026/4/93",
+    "district": "Bidar",
+    "state": "Karnataka",
+    "disease": "Chickenpox",
+    "negative": [
+     "varicella"
+    ],
+    "positive": []
+   },
+   {
+    "id": "AP/PRA/2026/5/123",
+    "district": "Prakasam",
+    "state": "Andhra Pradesh",
+    "disease": "Chickenpox",
+    "negative": [
+     "varicella"
+    ],
+    "positive": []
+   },
+   {
+    "id": "MP/DEW/2026/5/144",
+    "district": "Dewas",
+    "state": "Madhya Pradesh",
+    "disease": "Chickenpox",
+    "negative": [
+     "varicella"
+    ],
+    "positive": []
+   },
+   {
+    "id": "MP/EAS/2026/5/145",
+    "district": "East Nimar",
+    "state": "Madhya Pradesh",
+    "disease": "Chickenpox",
+    "negative": [
+     "varicella"
+    ],
+    "positive": []
+   },
+   {
+    "id": "BH/GOP/2026/6/165",
+    "district": "Gopalganj",
+    "state": "Bihar",
+    "disease": "Measles",
+    "negative": [
+     "measles"
+    ],
+    "positive": []
+   },
+   {
+    "id": "CT/RAJ/2026/6/171",
+    "district": "Rajnandgaon",
+    "state": "Chhattisgarh",
+    "disease": "Chickenpox",
+    "negative": [
+     "varicella"
+    ],
+    "positive": []
+   },
+   {
+    "id": "OR/BHA/2026/7/235",
+    "district": "Bhadrak",
+    "state": "Odisha",
+    "disease": "Measles",
+    "negative": [
+     "measles"
+    ],
+    "positive": []
+   },
+   {
+    "id": "JH/EAS/2026/8/258",
+    "district": "East Singhbum",
+    "state": "Jharkhand",
+    "disease": "Chickenpox",
+    "negative": [
+     "varicella"
+    ],
+    "positive": []
+   },
+   {
+    "id": "TN/KAL/2026/9/340",
+    "district": "Kallakurichi",
+    "state": "Tamil Nadu",
+    "disease": "Chickenpox",
+    "negative": [
+     "varicella"
+    ],
+    "positive": []
+   },
+   {
+    "id": "TN/KAL/2026/9/341",
+    "district": "Kallakurichi",
+    "state": "Tamil Nadu",
+    "disease": "Chickenpox",
+    "negative": [
+     "varicella"
+    ],
+    "positive": []
+   },
+   {
+    "id": "TN/KAL/2026/9/342",
+    "district": "Kallakurichi",
+    "state": "Tamil Nadu",
+    "disease": "Chickenpox",
+    "negative": [
+     "varicella"
+    ],
+    "positive": []
+   },
+   {
+    "id": "TN/VIL/2026/9/349",
+    "district": "Villupuram",
+    "state": "Tamil Nadu",
+    "disease": "Measles",
+    "negative": [
+     "measles"
+    ],
+    "positive": []
+   },
+   {
+    "id": "CT/RAJ/2026/9/364",
+    "district": "Rajnandgaon",
+    "state": "Chhattisgarh",
+    "disease": "Chickenpox",
+    "negative": [
+     "varicella"
+    ],
+    "positive": []
+   },
+   {
+    "id": "OR/SAM/2026/10/396",
+    "district": "Sambalpur",
+    "state": "Odisha",
+    "disease": "Measles",
+    "negative": [
+     "measles"
+    ],
+    "positive": []
+   },
+   {
+    "id": "KL/KOT/2026/12/463",
+    "district": "Kottayam",
+    "state": "Kerala",
+    "disease": "Mumps",
+    "negative": [
+     "mumps"
+    ],
+    "positive": []
+   },
+   {
+    "id": "MP/UJJ/2026/12/485",
+    "district": "Ujjain",
+    "state": "Madhya Pradesh",
+    "disease": "Measles",
+    "negative": [
+     "measles",
+     "rubella"
+    ],
+    "positive": []
+   },
+   {
+    "id": "WB/BIR/2026/17/686",
+    "district": "Birbhum",
+    "state": "West Bengal",
+    "disease": "Measles",
+    "negative": [
+     "measles"
+    ],
+    "positive": []
+   },
+   {
+    "id": "TN/KAL/2026/20/808",
+    "district": "Kallakurichi",
+    "state": "Tamil Nadu",
+    "disease": "Chickenpox",
+    "negative": [
+     "varicella"
+    ],
+    "positive": []
+   },
+   {
+    "id": "BR/PAS/2026/32/1293",
+    "district": "Pashchim Champaran",
+    "state": "Bihar",
+    "disease": "Measles",
+    "negative": [
+     "measles"
+    ],
+    "positive": []
+   }
+  ]
+ },
+ "top_diseases": [
+  {
+   "disease": "Acute Diarrhoeal Disease",
+   "outbreaks": 658,
+   "cases": 25965,
+   "deaths": 71
+  },
+  {
+   "disease": "Food Poisoning",
+   "outbreaks": 518,
+   "cases": 25783,
+   "deaths": 34
+  },
+  {
+   "disease": "Chickenpox",
+   "outbreaks": 365,
+   "cases": 5033,
+   "deaths": 7
+  },
+  {
+   "disease": "Hepatitis A",
+   "outbreaks": 333,
+   "cases": 9569,
+   "deaths": 17
+  },
+  {
+   "disease": "Measles",
+   "outbreaks": 269,
+   "cases": 3564,
+   "deaths": 2
+  },
+  {
+   "disease": "Dengue",
+   "outbreaks": 254,
+   "cases": 9756,
+   "deaths": 17
+  },
+  {
+   "disease": "Acute Gastroenteritis",
+   "outbreaks": 159,
+   "cases": 7714,
+   "deaths": 16
+  },
+  {
+   "disease": "Fever",
+   "outbreaks": 108,
+   "cases": 4153,
+   "deaths": 18
+  },
+  {
+   "disease": "Malaria",
+   "outbreaks": 94,
+   "cases": 3055,
+   "deaths": 18
+  },
+  {
+   "disease": "Typhoid",
+   "outbreaks": 92,
+   "cases": 2891,
+   "deaths": 2
+  },
+  {
+   "disease": "Fever with Rash",
+   "outbreaks": 79,
+   "cases": 930,
+   "deaths": 1
+  },
+  {
+   "disease": "Chikungunya",
+   "outbreaks": 47,
+   "cases": 1626,
+   "deaths": 0
+  },
+  {
+   "disease": "Mumps",
+   "outbreaks": 45,
+   "cases": 1298,
+   "deaths": 0
+  },
+  {
+   "disease": "Cholera",
+   "outbreaks": 45,
+   "cases": 1928,
+   "deaths": 16
+  },
+  {
+   "disease": "Scrub Typhus",
+   "outbreaks": 42,
+   "cases": 808,
+   "deaths": 3
+  }
+ ],
+ "delay_by_state": [
+  {
+   "state": "Uttar Pradesh",
+   "n": 84,
+   "median": 2,
+   "p90": 6
+  },
+  {
+   "state": "Bihar",
+   "n": 93,
+   "median": 1,
+   "p90": 7
+  },
+  {
+   "state": "Kerala",
+   "n": 531,
+   "median": 1,
+   "p90": 4
+  },
+  {
+   "state": "West Bengal",
+   "n": 136,
+   "median": 1,
+   "p90": 4
+  },
+  {
+   "state": "Andhra Pradesh",
+   "n": 68,
+   "median": 1,
+   "p90": 4
+  },
+  {
+   "state": "Chhattisgarh",
+   "n": 112,
+   "median": 1,
+   "p90": 4
+  },
+  {
+   "state": "Uttarakhand",
+   "n": 31,
+   "median": 1,
+   "p90": 3
+  },
+  {
+   "state": "Maharashtra",
+   "n": 218,
+   "median": 1,
+   "p90": 3
+  },
+  {
+   "state": "Rajasthan",
+   "n": 28,
+   "median": 1,
+   "p90": 3
+  },
+  {
+   "state": "Assam",
+   "n": 197,
+   "median": 1,
+   "p90": 2
+  },
+  {
+   "state": "Jharkhand",
+   "n": 208,
+   "median": 1,
+   "p90": 2
+  },
+  {
+   "state": "Karnataka",
+   "n": 118,
+   "median": 1,
+   "p90": 2
+  },
+  {
+   "state": "Tamil Nadu",
+   "n": 201,
+   "median": 1,
+   "p90": 2
+  },
+  {
+   "state": "Meghalaya",
+   "n": 35,
+   "median": 0,
+   "p90": 4
+  },
+  {
+   "state": "Jammu and Kashmir",
+   "n": 115,
+   "median": 0,
+   "p90": 3
+  },
+  {
+   "state": "Gujarat",
+   "n": 147,
+   "median": 0,
+   "p90": 2
+  },
+  {
+   "state": "Haryana",
+   "n": 37,
+   "median": 0,
+   "p90": 2
+  },
+  {
+   "state": "Madhya Pradesh",
+   "n": 263,
+   "median": 0,
+   "p90": 2
+  },
+  {
+   "state": "Odisha",
+   "n": 225,
+   "median": 0,
+   "p90": 2
+  }
+ ]
+}

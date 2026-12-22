@@ -2,12 +2,20 @@
   "name": "healthcare-surveil",
   "private": true,
   "type": "module",
-  "description": "Disease-by-pincode extraction from free-text reports, with negation/history handling",
+  "description": "India outbreak feed: IDSP weekly outbreak reports parsed into data, with lab results read from narratives",
   "scripts": {
     "test": "node --test",
     "score": "node surveil/score.mjs",
     "bench": "node surveil/score.mjs --json",
-    "demo": "npx --yes http-server@14 -p 8080 ."
+    "demo": "npx --yes http-server@14 -p 8080 .",
+    "fetch": "node surveil/fetch-idsp.mjs",
+    "feed": "node surveil/build-feed.mjs && node surveil/insights.mjs",
+    "score:lab": "node surveil/score-lab.mjs"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "pdfjs-dist": "^4.10.38"
+  }
 }

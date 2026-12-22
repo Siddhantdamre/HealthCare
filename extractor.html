@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disease-by-pincode extraction with negation handling</title>
+<style>
+  :root { --ink:#1f2328; --muted:#59636e; --line:#d0d7de; --bg:#f6f8fa; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:1000px; margin:0 auto; padding:28px 18px 60px; }
+  h1 { font-size:28px; margin:0 0 6px; } h2 { font-size:19px; margin:0 0 8px; }
+  p { color:var(--muted); margin:6px 0 12px; }
+  section { background:#fff; border:1px solid var(--line); border-radius:8px; padding:18px; margin-top:16px; }
+  textarea { width:100%; min-height:150px; font:14px/1.5 ui-monospace,Consolas,monospace; padding:10px; border:1px solid var(--line); border-radius:6px; }
+  .hl { line-height:2; } mark { padding:1px 4px; border-radius:4px; }
+  .confirmed { background:#ffd8b5; } .suspected { background:#fff1a8; } .negated { background:#e6e6e6; text-decoration:line-through; } .historical { background:#ddf4ff; }
+  .pin { background:#dafbe1; }
+  table { border-collapse:collapse; width:100%; font-size:14px; } td,th { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; }
+  .kpi { border:1px solid var(--line); border-radius:8px; padding:12px; } .kpi b { display:block; font-size:24px; } .kpi span { color:var(--muted); font-size:14px; }
+  button { font:inherit; padding:6px 12px; border:1px solid var(--line); border-radius:6px; background:#fff; cursor:pointer; margin:6px 6px 0 0; }
+</style>
+</head>
+<body>
+<main>
+  <p><a href="./">&larr; Outbreak feed</a></p>
+  <h1>Which reports count as a case?</h1>
+  <p>A disease surveillance map counts cases per pincode. A dictionary lookup counts every mention, including "dengue ruled out", "no fever" and "history of asthma". This extractor reads the context around each mention. It runs entirely in your browser; nothing is sent anywhere. Reports here are fictional.</p>
+
+  <section>
+    <h2>Held-out results (16 reports written before the code, scored once)</h2>
+    <div class="kpis" id="kpis"><div class="kpi"><span>loading docs/results.json...</span></div></div>
+  </section>
+
+  <section>
+    <h2>Try a report</h2>
+    <div id="examples"></div>
+    <textarea id="txt"></textarea>
+    <p class="legend"><mark class="confirmed">confirmed</mark> <mark class="suspected">suspected</mark> <mark class="negated">negated</mark> <mark class="historical">historical</mark> <mark class="pin">pincode</mark> Only confirmed and suspected count.</p>
+    <div class="hl" id="hl"></div>
+    <table id="cases"><thead><tr><th>Pincode</th><th>Disease</th><th>Status</th><th>Counted?</th><th>Dictionary-only would count?</th></tr></thead><tbody></tbody></table>
+  </section>
+
+  <section>
+    <h2>Limitations</h2>
+    <p>32 fictional reports, labelled by the same person who wrote the rules: a smoke test, not a benchmark. The lexicon has 20 diseases; anything else is invisible. Known held-out failures: "influenza vaccine given" is counted as a flu case, and "Diabetic patient ... tuberculosis confirmed" marks the tuberculosis as historical (the history cue is applied to the whole sentence). Not a medical device.</p>
+  </section>
+</main>
+<script type="module">
+import { extract, ACTIVE } from "./surveil/extract.mjs";
+const $ = (id) => document.getElementById(id);
+const EX = [
+  "Pincode 560034. Dengue ruled out after NS1 test. Patient treated for viral fever.",
+  "Child from 411038 with no fever and no cough; mother reports red eyes, likely conjunctivitis.",
+  "PIN 110092 - known case of diabetes since 2015, now admitted with pneumonia.",
+  "Negative for malaria. Typhoid confirmed by Widal test. Address pincode 700019.",
+];
+$("examples").innerHTML = EX.map((e, i) => `<button data-i="${i}">Example ${i + 1}</button>`).join("");
+$("examples").addEventListener("click", (e) => { if (e.target.dataset.i) { $("txt").value = EX[+e.target.dataset.i]; render(); } });
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function render() {
+  const text = $("txt").value;
+  const r = extract(text), dict = extract(text, { context: false });
+  // highlight mentions sentence by sentence
+  let html = esc(text);
+  for (const m of r.mentions) html = html.replace(new RegExp(`(?<!>)\\b${m.surface.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b(?![^<]*</mark>)`), `<mark class="${m.status}">${esc(m.surface)}</mark>`);
+  html = html.replace(/\b([1-9]\d{5})\b(?![^<]*<\/mark>)/g, '<mark class="pin">$1</mark>');
+  $("hl").innerHTML = html;
+  const dk = new Set(dict.cases.map((c) => c.pincode + "|" + c.disease));
+  $("cases").querySelector("tbody").innerHTML = r.cases.map((c) =>
+    `<tr><td>${c.pincode}</td><td>${c.disease}</td><td><mark class="${c.status}">${c.status}</mark></td><td>${ACTIVE.has(c.status) ? "yes" : "no"}</td><td>${dk.has(c.pincode + "|" + c.disease) ? "yes" : "no"}</td></tr>`).join("");
+}
+$("txt").addEventListener("input", render);
+$("txt").value = EX[0]; render();
+fetch("docs/results.json").then((r) => r.json()).then((R) => {
+  const d = R.heldout.dictionary_only, c = R.heldout.with_context, f = (x) => x.toFixed(2);
+  $("kpis").innerHTML = [
+    [`${d.fp} → ${c.fp}`, `false cases counted (negated or historical mentions), dictionary-only → with context, out of ${c.tp + c.fn} real active cases`],
+    [`${f(d.precision)} → ${f(c.precision)}`, "precision of the case count"],
+    [`${f(d.recall)} → ${f(c.recall)}`, "recall (context costs one missed case)"],
+    [`${f(c.status_accuracy)}`, "status accuracy over every labelled mention (confirmed / suspected / negated / historical)"],
+  ].map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join("");
+}).catch(() => { $("kpis").innerHTML = '<div class="kpi"><span>Serve the folder to load results: npm run demo</span></div>'; });
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+name: outbreak-feed
+# Daily: look for new IDSP weekly reports, parse them, check the parse, publish the feed.
+# The job commits docs/data only when the completeness gate and the tests pass.
+on:
+  schedule:
+    - cron: "17 3 * * *"   # 08:47 IST
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: outbreak-feed, cancel-in-progress: false }
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Restore downloaded reports
+        uses: actions/cache@v4
+        with:
+          path: data/idsp
+          key: idsp-${{ github.run_id }}
+          restore-keys: idsp-
+      - name: Fetch new reports (this year and last)
+        run: node surveil/fetch-idsp.mjs
+      - name: Parse every report (fails if any outbreak ID is lost)
+        run: node surveil/build-feed.mjs --quiet
+      - run: node surveil/insights.mjs > /dev/null
+      - run: npm test
+      - name: Publish if changed
+        run: |
+          if git diff --quiet -- docs/data; then echo "No new reports."; exit 0; fi
+          weeks=$(node -e "console.log(require('./docs/data/parse-report.json').totals.weeks)")
+          git config user.name "outbreak-feed[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data
+          git commit -m "Feed: ${weeks} weekly reports parsed"
+          git push
+          echo "### Feed updated: ${weeks} weekly reports" >> "$GITHUB_STEP_SUMMARY"

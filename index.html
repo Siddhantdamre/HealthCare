@@ -3,84 +3,240 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Disease-by-pincode extraction with negation handling</title>
+<title>India outbreak feed: IDSP weekly reports as data</title>
+<meta name="description" content="Every outbreak in India's IDSP weekly reports as searchable data, with lab results read from each narrative and the publication delay measured.">
 <style>
-  :root { --ink:#1f2328; --muted:#59636e; --line:#d0d7de; --bg:#f6f8fa; }
-  * { box-sizing:border-box; }
-  body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:var(--bg); }
-  main { max-width:1000px; margin:0 auto; padding:28px 18px 60px; }
-  h1 { font-size:28px; margin:0 0 6px; } h2 { font-size:19px; margin:0 0 8px; }
-  p { color:var(--muted); margin:6px 0 12px; }
-  section { background:#fff; border:1px solid var(--line); border-radius:8px; padding:18px; margin-top:16px; }
-  textarea { width:100%; min-height:150px; font:14px/1.5 ui-monospace,Consolas,monospace; padding:10px; border:1px solid var(--line); border-radius:6px; }
-  .hl { line-height:2; } mark { padding:1px 4px; border-radius:4px; }
-  .confirmed { background:#ffd8b5; } .suspected { background:#fff1a8; } .negated { background:#e6e6e6; text-decoration:line-through; } .historical { background:#ddf4ff; }
-  .pin { background:#dafbe1; }
-  table { border-collapse:collapse; width:100%; font-size:14px; } td,th { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); }
-  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; }
-  .kpi { border:1px solid var(--line); border-radius:8px; padding:12px; } .kpi b { display:block; font-size:24px; } .kpi span { color:var(--muted); font-size:14px; }
-  button { font:inherit; padding:6px 12px; border:1px solid var(--line); border-radius:6px; background:#fff; cursor:pointer; margin:6px 6px 0 0; }
+  .viz-root {
+    color-scheme: light;
+    --surface-0: #f6f7f9; --surface-1: #ffffff; --line: #dfe3e8; --grid: #eceff3;
+    --text-primary: #191919; --text-secondary: #5f6670;
+    --series-1: #257de0; --series-2: #f47230;
+    --good: #0a7c2f; --warn: #a15c00; --bad: #c62828;
+    --chip: #eef3fb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) .viz-root {
+      color-scheme: dark;
+      --surface-0: #111214; --surface-1: #191919; --line: #30343a; --grid: #26292e;
+      --text-primary: #efefef; --text-secondary: #9c9c9c;
+      --series-1: #338ced; --series-2: #e76624;
+      --good: #3fb860; --warn: #e0a23a; --bad: #ef6b6b; --chip: #1f2a3a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .viz-root { background: var(--surface-0); color: var(--text-primary); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; min-height: 100vh; }
+  main { max-width: 1120px; margin: 0 auto; padding: 28px 18px 64px; }
+  h1 { font-size: 28px; line-height: 1.2; margin: 0 0 8px; }
+  h2 { font-size: 18px; margin: 0 0 4px; }
+  p, .sub { color: var(--text-secondary); margin: 4px 0 12px; }
+  a { color: var(--series-1); }
+  section { background: var(--surface-1); border: 1px solid var(--line); border-radius: 10px; padding: 18px; margin-top: 16px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 16px; }
+  .kpi { background: var(--surface-1); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+  .kpi b { display: block; font-size: 28px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .kpi span { color: var(--text-secondary); font-size: 13px; }
+  .chart { width: 100%; height: auto; display: block; }
+  .chart text { fill: var(--text-secondary); font-size: 11px; }
+  .chart .grid { stroke: var(--grid); }
+  .chart .axis { stroke: var(--line); }
+  .tip { position: fixed; pointer-events: none; background: var(--surface-1); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px; box-shadow: 0 4px 14px rgba(0,0,0,.12); display: none; z-index: 10; max-width: 280px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  select { max-width: 240px; }
+  select, input[type=search] { font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-1); color: var(--text-primary); }
+  input[type=search] { flex: 1; min-width: 220px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--text-secondary); font-weight: 600; font-size: 13px; }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.row { cursor: pointer; } tr.row:hover { background: var(--chip); }
+  .badge { display: inline-block; font-size: 12px; padding: 1px 7px; border-radius: 10px; border: 1px solid currentColor; white-space: nowrap; }
+  .b-good { color: var(--good); } .b-warn { color: var(--warn); } .b-none { color: var(--text-secondary); } .b-bad { color: var(--bad); }
+  .detail td { background: var(--surface-0); color: var(--text-primary); font-size: 14px; }
+  mark.pos { background: color-mix(in srgb, var(--good) 22%, transparent); color: inherit; border-radius: 3px; padding: 0 2px; }
+  mark.neg { background: color-mix(in srgb, var(--text-secondary) 22%, transparent); color: inherit; text-decoration: line-through; border-radius: 3px; padding: 0 2px; }
+  .pager { display: flex; gap: 8px; align-items: center; margin-top: 10px; color: var(--text-secondary); }
+  button { font: inherit; padding: 5px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-1); color: var(--text-primary); cursor: pointer; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 820px) { .two { grid-template-columns: 1fr; } }
+  details summary { cursor: pointer; color: var(--text-secondary); }
+  .foot { font-size: 13px; color: var(--text-secondary); margin-top: 22px; }
 </style>
 </head>
-<body>
+<body class="viz-root">
 <main>
-  <h1>Which reports count as a case?</h1>
-  <p>A disease surveillance map counts cases per pincode. A dictionary lookup counts every mention, including "dengue ruled out", "no fever" and "history of asthma". This extractor reads the context around each mention. It runs entirely in your browser; nothing is sent anywhere. Reports here are fictional.</p>
+  <h1>India's outbreak reports, as data</h1>
+  <p>India's Integrated Disease Surveillance Programme (IDSP) publishes the outbreaks that states report each week, but only as PDF files. This page turns every report into data you can search. It reads the narrative for lab results, so "samples negative for measles" is not counted as measles, and it measures how long each report took to appear. A scheduled job checks for new reports every day.</p>
+  <div class="kpis" id="kpis"></div>
 
   <section>
-    <h2>Held-out results (16 reports written before the code, scored once)</h2>
-    <div class="kpis" id="kpis"><div class="kpi"><span>loading docs/results.json...</span></div></div>
+    <h2>How long until an outbreak report is public</h2>
+    <p class="sub" id="lag-sub">Days from the end of each reporting week to the upload of its PDF. The upload date comes from the timestamp in each file's name; on the files checked, it matched the server's Last-Modified date.</p>
+    <svg class="chart" id="lag" viewBox="0 0 1080 260" role="img" aria-label="Publication delay per weekly report"></svg>
+    <details><summary>Table view</summary><div id="lag-table"></div></details>
   </section>
 
-  <section>
-    <h2>Try a report</h2>
-    <div id="examples"></div>
-    <textarea id="txt"></textarea>
-    <p class="legend"><mark class="confirmed">confirmed</mark> <mark class="suspected">suspected</mark> <mark class="negated">negated</mark> <mark class="historical">historical</mark> <mark class="pin">pincode</mark> Only confirmed and suspected count.</p>
-    <div class="hl" id="hl"></div>
-    <table id="cases"><thead><tr><th>Pincode</th><th>Disease</th><th>Status</th><th>Counted?</th><th>Dictionary-only would count?</th></tr></thead><tbody></tbody></table>
-  </section>
+  <div class="two">
+    <section>
+      <h2>Outbreaks per reporting week</h2>
+      <p class="sub">All diseases. Hover a bar for its count.</p>
+      <svg class="chart" id="weekly" viewBox="0 0 520 230" role="img" aria-label="Outbreaks per week"></svg>
+    </section>
+    <section>
+      <h2>Most frequent outbreak types</h2>
+      <p class="sub">Disease labels normalised across spelling variants. Deaths are shown in the tooltip.</p>
+      <svg class="chart" id="top" viewBox="0 0 520 230" role="img" aria-label="Most frequent diseases"></svg>
+    </section>
+  </div>
 
   <section>
-    <h2>Limitations</h2>
-    <p>32 fictional reports, labelled by the same person who wrote the rules: a smoke test, not a benchmark. The lexicon has 20 diseases; anything else is invisible. Known held-out failures: "influenza vaccine given" is counted as a flu case, and "Diabetic patient ... tuberculosis confirmed" marks the tuberculosis as historical (the history cue is applied to the whole sentence). Not a medical device.</p>
+    <h2>Every outbreak</h2>
+    <p class="sub">Click a row to read its narrative. Lab findings are highlighted: <mark class="pos">confirmed</mark> <mark class="neg">tested negative</mark>.</p>
+    <div class="filters">
+      <input type="search" id="q" placeholder="Search district, disease or narrative text..." aria-label="Search">
+      <select id="f-state" aria-label="State"><option value="">All states</option></select>
+      <select id="f-disease" aria-label="Disease"><option value="">All diseases</option></select>
+      <select id="f-lab" aria-label="Lab status">
+        <option value="">Any lab status</option>
+        <option value="confirmed">Lab-confirmed</option>
+        <option value="negative">Tested negative only</option>
+        <option value="none">No lab result stated</option>
+        <option value="conflict">Label contradicts lab result</option>
+      </select>
+    </div>
+    <table>
+      <thead><tr><th>Week</th><th>State / district</th><th>Disease (IDSP label)</th><th class="n">Cases</th><th class="n">Deaths</th><th>Started</th><th>Lab</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="pager"><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button>
+      <span style="margin-left:auto"><a href="docs/data/outbreaks.csv" download>CSV</a> · <a href="docs/data/outbreaks.json">JSON</a> · <a href="docs/data/insights.json">findings</a></span></div>
   </section>
+
+  <p class="foot">Source: <a href="https://idsp.mohfw.gov.in/index4.php?lang=1&level=0&linkid=406&lid=3689">IDSP weekly outbreak reports</a>, National Centre for Disease Control. This is an independent re-publication for research and planning, not an official source. Parsing is checked every run: each report's outbreak IDs must all be recovered. Lab results are read by rules that scored perfectly on 40 held-out narratives; that is a small set labelled by the author, so treat it as a smoke test. See <a href="https://github.com/Siddhantdamre/HealthCare">the repository</a> for method and limits. The earlier <a href="extractor.html">case extractor demo</a> is still available.</p>
 </main>
+<div class="tip" id="tip"></div>
 <script type="module">
-import { extract, ACTIVE } from "./surveil/extract.mjs";
 const $ = (id) => document.getElementById(id);
-const EX = [
-  "Pincode 560034. Dengue ruled out after NS1 test. Patient treated for viral fever.",
-  "Child from 411038 with no fever and no cough; mother reports red eyes, likely conjunctivitis.",
-  "PIN 110092 - known case of diabetes since 2015, now admitted with pneumonia.",
-  "Negative for malaria. Typhoid confirmed by Widal test. Address pincode 700019.",
+const fmt = (n) => (n == null ? "–" : n.toLocaleString("en-IN"));
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const tip = $("tip");
+const showTip = (e, html) => { tip.innerHTML = html; tip.style.display = "block"; const x = Math.min(e.clientX + 14, innerWidth - 300); tip.style.left = x + "px"; tip.style.top = (e.clientY + 14) + "px"; };
+const hideTip = () => (tip.style.display = "none");
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent && parent.appendChild(n); return n; };
+
+const [feed, ins, parse] = await Promise.all(["outbreaks", "insights", "parse-report"].map((f) => fetch(`docs/data/${f}.json`).then((r) => r.json())));
+
+// KPI tiles
+const P = ins.publication;
+const tiles = [
+  [fmt(ins.outbreaks), `outbreaks in ${ins.weeks} weekly reports`],
+  [`${P.median_lag_days} days`, "median wait from week end to public report"],
+  [`${P.start_to_public_median_days} days`, "median from outbreak start to public report (90th pct " + P.start_to_public_p90_days + ")"],
+  [`${P.longest_silence.days} days`, `with no new report (${P.longest_silence.from} to ${P.longest_silence.to})`],
+  [`${Math.round(100 * ins.lab.confirmed / ins.outbreaks)}%`, "of outbreaks name a lab-confirmed pathogen"],
+  [fmt(ins.label_conflicts.n), "labels contradicted by the outbreak's own lab result"],
 ];
-$("examples").innerHTML = EX.map((e, i) => `<button data-i="${i}">Example ${i + 1}</button>`).join("");
-$("examples").addEventListener("click", (e) => { if (e.target.dataset.i) { $("txt").value = EX[+e.target.dataset.i]; render(); } });
-const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-function render() {
-  const text = $("txt").value;
-  const r = extract(text), dict = extract(text, { context: false });
-  // highlight mentions sentence by sentence
-  let html = esc(text);
-  for (const m of r.mentions) html = html.replace(new RegExp(`(?<!>)\\b${m.surface.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b(?![^<]*</mark>)`), `<mark class="${m.status}">${esc(m.surface)}</mark>`);
-  html = html.replace(/\b([1-9]\d{5})\b(?![^<]*<\/mark>)/g, '<mark class="pin">$1</mark>');
-  $("hl").innerHTML = html;
-  const dk = new Set(dict.cases.map((c) => c.pincode + "|" + c.disease));
-  $("cases").querySelector("tbody").innerHTML = r.cases.map((c) =>
-    `<tr><td>${c.pincode}</td><td>${c.disease}</td><td><mark class="${c.status}">${c.status}</mark></td><td>${ACTIVE.has(c.status) ? "yes" : "no"}</td><td>${dk.has(c.pincode + "|" + c.disease) ? "yes" : "no"}</td></tr>`).join("");
+$("kpis").innerHTML = tiles.map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join("");
+
+// generic single-series bar chart; data: [{label, value, tip}]
+function bars(svg, data, { w, h, left = 34, bottom = 22, xlabel = (d, i) => "", every = 1, horizontal = false }) {
+  svg.innerHTML = "";
+  const top = 8, right = 22;
+  const max = Math.max(...data.map((d) => d.value)) || 1;
+  // tick step from {1, 2, 2.5, 5} x 10^k so labels are round numbers
+  const raw = max / 4, mag = 10 ** Math.floor(Math.log10(raw));
+  const tick = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((t) => t >= raw);
+  const nTicks = Math.ceil(max / tick), nice = tick * nTicks;
+  if (horizontal) {
+    const lw = 170, bw = w - lw - right - 30, rowH = (h - top - 4) / data.length;
+    data.forEach((d, i) => {
+      const y = top + i * rowH, len = Math.max(1, (d.value / max) * bw);
+      el("text", { x: lw - 8, y: y + rowH / 2 + 4, "text-anchor": "end" }, svg).textContent = d.label;
+      const r = el("rect", { x: lw, y: y + 3, width: len, height: Math.max(4, rowH - 6), rx: 4, fill: "var(--series-1)" }, svg);
+      el("text", { x: lw + len + 6, y: y + rowH / 2 + 4 }, svg).textContent = fmt(d.value);
+      const hit = el("rect", { x: 0, y, width: w, height: rowH, fill: "transparent" }, svg);
+      hit.addEventListener("mousemove", (e) => { r.setAttribute("opacity", ".8"); showTip(e, d.tip); });
+      hit.addEventListener("mouseleave", () => { r.setAttribute("opacity", "1"); hideTip(); });
+    });
+    return;
+  }
+  const pw = w - left - right, ph = h - top - bottom, step = pw / data.length, bw = Math.max(2, step - 2);
+  for (let g = 0; g <= nTicks; g++) {
+    const v = tick * g, y = top + ph - (v / nice) * ph;
+    el("line", { x1: left, x2: w - right, y1: y, y2: y, class: g ? "grid" : "axis" }, svg);
+    el("text", { x: left - 6, y: y + 4, "text-anchor": "end" }, svg).textContent = fmt(v);
+  }
+  data.forEach((d, i) => {
+    const x = left + i * step + 1, bh = (d.value / nice) * ph, y = top + ph - bh;
+    const r = el("path", { d: bh > 4 ? `M${x},${top + ph} V${y + 4} Q${x},${y} ${x + 4},${y} H${x + bw - 4} Q${x + bw},${y} ${x + bw},${y + 4} V${top + ph} Z` : `M${x},${top + ph} V${y} H${x + bw} V${top + ph} Z`, fill: d.color || "var(--series-1)" }, svg);
+    if (i % every === 0) el("text", { x: x + bw / 2, y: h - 6, "text-anchor": "middle" }, svg).textContent = xlabel(d, i);
+    const hit = el("rect", { x: left + i * step, y: top, width: step, height: ph, fill: "transparent" }, svg);
+    hit.addEventListener("mousemove", (e) => { r.setAttribute("opacity", ".75"); showTip(e, d.tip); });
+    hit.addEventListener("mouseleave", () => { r.setAttribute("opacity", "1"); hideTip(); });
+  });
 }
-$("txt").addEventListener("input", render);
-$("txt").value = EX[0]; render();
-fetch("docs/results.json").then((r) => r.json()).then((R) => {
-  const d = R.heldout.dictionary_only, c = R.heldout.with_context, f = (x) => x.toFixed(2);
-  $("kpis").innerHTML = [
-    [`${d.fp} → ${c.fp}`, `false cases counted (negated or historical mentions), dictionary-only → with context, out of ${c.tp + c.fn} real active cases`],
-    [`${f(d.precision)} → ${f(c.precision)}`, "precision of the case count"],
-    [`${f(d.recall)} → ${f(c.recall)}`, "recall (context costs one missed case)"],
-    [`${f(c.status_accuracy)}`, "status accuracy over every labelled mention (confirmed / suspected / negated / historical)"],
-  ].map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join("");
-}).catch(() => { $("kpis").innerHTML = '<div class="kpi"><span>Serve the folder to load results: npm run demo</span></div>'; });
+
+// publication lag per week; weeks uploaded in one batch get the second hue, with a note
+const batch = new Set(P.batches.filter((b) => b.weeks >= 10).flatMap((b) => parse.weeks.filter((w) => w.published === b.date).map((w) => w.file)));
+const lagData = parse.weeks.map((w) => ({
+  label: w.file.slice(0, 8), value: w.publication_lag_days, color: batch.has(w.file) ? "var(--series-2)" : undefined,
+  tip: `<b>${w.file.slice(0, 4)} week ${+w.file.slice(6, 8)}</b><br>week ended ${w.week_end}<br>PDF uploaded ${w.published}<br><b>${w.publication_lag_days} days</b> later${batch.has(w.file) ? "<br>uploaded together with " + (batch.size - 1) + " other weeks" : ""}`,
+}));
+bars($("lag"), lagData, { w: 1080, h: 260, left: 40, every: 4, xlabel: (d) => d.label.replace("-w", " w") });
+const big = P.batches.find((b) => b.weeks >= 10);
+if (big) $("lag-sub").innerHTML += ` <span style="color:var(--series-2)">■</span> Orange bars: the ${big.weeks} weeks from ${big.first.replace("-w", " week ")} to ${big.last.replace("-w", " week ")}, all uploaded on ${big.date}.`;
+$("lag-table").innerHTML = `<table><tr><th>Report</th><th>Week ended</th><th>Uploaded</th><th class="n">Days</th><th class="n">Outbreaks</th></tr>${parse.weeks.map((w) => `<tr><td>${w.file.slice(0, 8)}</td><td>${w.week_end}</td><td>${w.published}</td><td class="n">${w.publication_lag_days}</td><td class="n">${w.rows}</td></tr>`).join("")}</table>`;
+
+// outbreaks per week
+const perWeek = parse.weeks.map((w) => ({ label: w.file.slice(0, 8), value: w.rows, tip: `<b>${w.file.slice(0, 4)} week ${+w.file.slice(6, 8)}</b><br>${w.rows} outbreaks` }));
+bars($("weekly"), perWeek, { w: 520, h: 230, every: 13, xlabel: (d) => d.label.replace("-w", " w") });
+
+// top diseases
+bars($("top"), ins.top_diseases.slice(0, 9).map((t) => ({ label: t.disease, value: t.outbreaks, tip: `<b>${esc(t.disease)}</b><br>${fmt(t.outbreaks)} outbreaks<br>${fmt(t.cases)} cases, ${fmt(t.deaths)} deaths` })), { w: 520, h: 230, horizontal: true });
+
+// table
+const conflict = new Set(ins.label_conflicts.items.map((c) => c.id));
+const labOf = (r) => (r.lab.positive.length ? "confirmed" : r.lab.negative.length ? "negative" : "none");
+const states = [...new Set(feed.map((r) => r.state).filter(Boolean))].sort();
+const diseases = [...new Set(feed.map((r) => r.disease_canonical))].sort();
+$("f-state").innerHTML += states.map((s) => `<option>${esc(s)}</option>`).join("");
+$("f-disease").innerHTML += diseases.map((s) => `<option>${esc(s)}</option>`).join("");
+feed.sort((a, b) => (b.start || "").localeCompare(a.start || ""));
+let page = 0, open = null;
+const PER = 25;
+function highlight(text, r) {
+  let h = esc(text);
+  const terms = (list, cls) => list.forEach((p) => {
+    const word = p.split(" ")[0].replace(/[()]/g, "");
+    if (word.length > 2) h = h.replace(new RegExp(`\\b(${word}\\w*)`, "gi"), `<mark class="${cls}">$1</mark>`);
+  });
+  terms(r.lab.positive, "pos"); terms(r.lab.negative, "neg");
+  return h;
+}
+function render() {
+  const q = $("q").value.trim().toLowerCase(), st = $("f-state").value, ds = $("f-disease").value, lb = $("f-lab").value;
+  const rows = feed.filter((r) => (!st || r.state === st) && (!ds || r.disease_canonical === ds)
+    && (!lb || (lb === "conflict" ? conflict.has(r.id) : labOf(r) === lb))
+    && (!q || `${r.district} ${r.state} ${r.disease} ${r.narrative}`.toLowerCase().includes(q)));
+  const pages = Math.max(1, Math.ceil(rows.length / PER));
+  page = Math.min(page, pages - 1);
+  $("page").textContent = `${fmt(rows.length)} outbreaks · page ${page + 1} of ${pages}`;
+  $("rows").innerHTML = rows.slice(page * PER, page * PER + PER).map((r) => {
+    const l = labOf(r);
+    const badge = conflict.has(r.id) ? `<span class="badge b-bad">✕ label vs lab</span>`
+      : l === "confirmed" ? `<span class="badge b-good">✓ ${esc(r.lab.positive.join(", "))}</span>`
+      : l === "negative" ? `<span class="badge b-warn">– negative: ${esc(r.lab.negative.join(", "))}</span>` : `<span class="badge b-none">not stated</span>`;
+    const row = `<tr class="row" data-id="${esc(r.id)}"><td>${r.report_year} w${r.report_week}${r.section === "late" ? " <span class='badge b-none'>late</span>" : ""}</td><td>${esc(r.state)}<br><span class="sub">${esc(r.district)}</span></td><td>${esc(r.disease)}</td><td class="n">${fmt(r.cases)}</td><td class="n">${fmt(r.deaths)}</td><td>${r.start || "–"}</td><td>${badge}</td></tr>`;
+    const det = open === r.id ? `<tr class="detail"><td colspan="7">${r.qa ? `<span class="badge b-bad">⚠ ${esc(r.qa)}</span><br>` : ""}<b>${esc(r.id)}</b> · reported ${r.reported || "–"} · published ${r.published || "–"} · ${esc(r.status)}<br>${highlight(r.narrative, r)}</td></tr>` : "";
+    return row + det;
+  }).join("") || `<tr><td colspan="7">No outbreaks match these filters.</td></tr>`;
+}
+$("rows").addEventListener("click", (e) => { const tr = e.target.closest("tr.row"); if (!tr) return; open = open === tr.dataset.id ? null : tr.dataset.id; render(); });
+for (const id of ["q", "f-state", "f-disease", "f-lab"]) $(id).addEventListener("input", () => { page = 0; render(); });
+$("prev").onclick = () => { page = Math.max(0, page - 1); render(); };
+$("next").onclick = () => { page++; render(); };
+render();
 </script>
 </body>
 </html>
