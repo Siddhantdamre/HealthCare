@@ -6,9 +6,10 @@ India's Integrated Disease Surveillance Programme (IDSP, run by NCDC) publishes 
 districts report each week. It publishes them only as PDF tables. Anyone who wants to answer "how many
 measles outbreaks were there in Bihar this year?" has to read those PDFs by hand. This repository
 reads them automatically: **3,397 outbreaks from 80 weekly reports**
-(undefined to undefined), each with district, disease, cases, deaths, dates, status, the
-narrative, and **the lab result read from the narrative**. A GitHub Actions job checks for new reports
-every day, re-parses everything, and publishes only if the parse passes its checks.
+(2025 week 14 to 2026 week 41), each with district, disease, cases, deaths, dates, status, the
+narrative, and **the lab result read from the narrative**. New reports are added by running
+`npm run fetch` and rebuilding; a rebuild is published only if the parse passes its checks. A daily GitHub job
+also tries, but on its first run the ministry's site refused GitHub's servers (HTTP 403), so do not count on it.
 
 ## What the data shows
 
@@ -59,7 +60,7 @@ simpler and cheaper that is good enough).
 | Check | `surveil/build-feed.mjs` | **Completeness gate:** every outbreak ID found in the PDF text must appear as a row; under 99% fails the run. The feed is never replaced by a smaller one. |
 | Read lab results | `surveil/lab.mjs` | Splits narratives into clauses and assigns each pathogen a result. It ignores water and food samples, handles "no Salmonella, Shigella or Vibrio detected", and carries a result stated later in the sentence. |
 | Normalise | `surveil/diseases.mjs` | Maps 118 label spellings ("Feverwith Rash", "Chikeckenpox", "ADD") to 44 canonical names. Keeps "Suspected" as a flag. |
-| Publish | `.github/workflows/feed.yml` | Daily: fetch, parse, check, test, and commit `docs/data` if anything changed. |
+| Publish | `.github/workflows/feed.yml` | Daily attempt: fetch, parse, check, test, and commit `docs/data` if anything changed. If the site refuses GitHub's servers, it says so and changes nothing. |
 
 ## Accuracy
 

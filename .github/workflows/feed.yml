@@ -23,12 +23,19 @@ jobs:
           key: idsp-${{ github.run_id }}
           restore-keys: idsp-
       - name: Fetch new reports (this year and last)
+        id: fetch
         run: node surveil/fetch-idsp.mjs
+      - name: Say so if the site refused us
+        if: steps.fetch.outputs.refused == '1'
+        run: echo "### Feed NOT refreshed. The IDSP site refused this server (HTTP 403). The published data is unchanged." >> "$GITHUB_STEP_SUMMARY"
       - name: Parse every report (fails if any outbreak ID is lost)
+        if: steps.fetch.outputs.refused != '1'
         run: node surveil/build-feed.mjs --quiet
       - run: node surveil/insights.mjs > /dev/null
+        if: steps.fetch.outputs.refused != '1'
       - run: npm test
       - name: Publish if changed
+        if: steps.fetch.outputs.refused != '1'
         run: |
           if git diff --quiet -- docs/data; then echo "No new reports."; exit 0; fi
           weeks=$(node -e "console.log(require('./docs/data/parse-report.json').totals.weeks)")

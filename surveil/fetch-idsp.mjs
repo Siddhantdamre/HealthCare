@@ -26,13 +26,20 @@ export function listReports(html) {
   return out;
 }
 
+/** The site answered, and said no (HTTP 403). It does this to GitHub's servers. We do not work around it. */
+export class Refused extends Error {
+  constructor(url) { super(`${url}: HTTP 403, the site refuses requests from this machine`); }
+}
+
 async function get(url, tries = 4) {
   for (let t = 1; ; t++) {
     try {
       const r = await fetch(url, { headers: UA });
+      if (r.status === 403) throw new Refused(url);
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return Buffer.from(await r.arrayBuffer());
     } catch (e) {
+      if (e instanceof Refused) throw e;
       if (t >= tries) throw new Error(`${url}: ${e.message}`);
       await new Promise((res) => setTimeout(res, 2000 * t));
     }
@@ -65,5 +72,12 @@ export async function fetchReports(years) {
 if (import.meta.url === `file:///${process.argv[1].replace(/\\/g, "/")}` || process.argv[1]?.endsWith("fetch-idsp.mjs")) {
   const y = new Date().getFullYear();
   const years = process.argv.slice(2).map(Number).filter(Boolean);
-  await fetchReports(years.length ? years : [y - 1, y]);
+  try {
+    await fetchReports(years.length ? years : [y - 1, y]);
+  } catch (e) {
+    // In the scheduled job a refusal is reported and the published feed stays as it was. Every other error fails.
+    if (!(e instanceof Refused) || !process.env.GITHUB_OUTPUT) throw e;
+    console.log(`::warning title=Feed not refreshed::${e.message}. Run "npm run fetch" elsewhere to refresh it.`);
+    fs.appendFileSync(process.env.GITHUB_OUTPUT, "refused=1\n");
+  }
 }

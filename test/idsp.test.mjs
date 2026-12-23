@@ -123,3 +123,21 @@ test("published feed passes its own completeness gate", () => {
   assert.ok(recall >= 0.99, `ID recall ${recall}`);
   assert.ok(rep.totals.core_complete / rep.totals.rows >= 0.97);
 });
+
+test("a refusal by the site is reported in CI and leaves the feed alone; other errors still fail", async () => {
+  const { spawnSync } = await import("node:child_process");
+  const fs = await import("node:fs"), os = await import("node:os"), path = await import("node:path");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "idsp-")), out = path.join(dir, "out");
+  const script = path.resolve("surveil/fetch-idsp.mjs");
+  const run = (status, ci) => {
+    fs.writeFileSync(out, "");
+    const stub = path.join(dir, "stub.mjs");
+    fs.writeFileSync(stub, `globalThis.fetch = async () => new Response("", { status: ${status} }); globalThis.setTimeout = (f) => queueMicrotask(f);`);
+    const env = { ...process.env, GITHUB_OUTPUT: ci ? out : "" };
+    const r = spawnSync(process.execPath, ["--import", "file:///" + stub.replace(/\\/g, "/").replace(/^\//, ""), script], { cwd: dir, env, encoding: "utf8" });
+    return [r.status, fs.readFileSync(out, "utf8")];
+  };
+  assert.deepEqual(run(403, true), [0, "refused=1\n"]);
+  assert.deepEqual(run(403, false), [1, ""]);
+  assert.deepEqual(run(500, true), [1, ""]);
+});
